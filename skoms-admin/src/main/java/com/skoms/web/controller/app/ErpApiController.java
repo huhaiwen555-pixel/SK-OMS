@@ -1,10 +1,11 @@
 package com.skoms.web.controller.app;
-
 import com.skoms.business.domain.oms.GsprecheckPutforOms;
 import com.skoms.business.domain.sync.SysSyncTask;
 import com.skoms.business.service.sync.ISyncDataService;
 import com.skoms.common.annotation.Anonymous;
+import com.skoms.common.annotation.ErpAuth;
 import com.skoms.common.core.domain.AjaxResult;
+import com.skoms.common.utils.ErpContextHolder;
 import com.skoms.common.utils.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,16 +37,27 @@ public class ErpApiController {
      * ERP 定时调用此接口，获取待同步的数据
      * 
      * @param bizTable 业务表名，为空时获取所有表的数据
+     * @param entid 企业ID（可选，鉴权通过后自动从上下文获取）
      * @param limit 获取条数限制，默认100
      * @return 待同步的任务列表及对应的业务数据
      */
     @Anonymous
+    @ErpAuth
     @GetMapping("/pull")
     public AjaxResult pullData(
             @RequestParam(value = "bizTable", required = false) String bizTable,
+            @RequestParam(value = "entid", required = false) String entid,
             @RequestParam(value = "limit", defaultValue = "100") int limit) {
+        
+        // 优先使用鉴权上下文中的企业ID
+        String currentEntId = ErpContextHolder.getEntId();
+        if (StringUtils.isNotEmpty(currentEntId)) {
+            entid = currentEntId;
+        }
+
         String tableFilter = StringUtils.isNotEmpty(bizTable) ? bizTable : "所有表";
-        log.info("ERP 轮询接口被调用，获取 TO_ERP 任务，表: {}，limit={}", tableFilter, limit);
+        String entidFilter = StringUtils.isNotEmpty(entid) ? entid : "所有企业";
+        log.info("ERP 轮询接口被调用，获取 TO_ERP 任务，表: {}，企业ID: {}，limit={}", tableFilter, entidFilter, limit);
         
         try {
             // 根据是否有表名过滤决定调用哪个方法
@@ -72,7 +84,21 @@ public class ErpApiController {
                 
                 // 根据业务表名获取对应的业务数据
                 if ("GSPRECHECK_PUTFOR".equals(task.getBizTable())) {
-                    GsprecheckPutforOms data = syncDataService.selectOmsGsprecheckByBillno(String.valueOf(task.getBizId()));
+                    GsprecheckPutforOms data = null;
+                    
+                    // 如果指定了企业ID，则按企业ID过滤
+                    if (StringUtils.isNotEmpty(entid)) {
+                        data = syncDataService.selectOmsGsprecheckByBillnoAndEntid(String.valueOf(task.getBizId()), entid);
+                    } else {
+                        data = syncDataService.selectOmsGsprecheckByBillno(String.valueOf(task.getBizId()));
+                    }
+                    
+                    // 如果按企业ID过滤后没有数据，跳过该任务
+                    if (data == null) {
+                        log.debug("任务 [TaskID: {}] 的业务数据不符合企业ID过滤条件，跳过", task.getTaskId());
+                        continue;
+                    }
+                    
                     response.setData(data);
                 }
                 
@@ -97,6 +123,7 @@ public class ErpApiController {
      * @return 确认结果
      */
     @Anonymous
+    @ErpAuth
     @PostMapping("/ack")
     public AjaxResult ack(@RequestBody List<Long> taskIds) {
         log.info("ERP ACK 接口被调用，确认任务: {}", taskIds);
@@ -143,9 +170,16 @@ public class ErpApiController {
      * @return 推送结果
      */
     @Anonymous
+    @ErpAuth
     @PostMapping("/push")
     public AjaxResult pushOrder(@RequestBody GsprecheckPutforOms order) {
         log.info("ERP 推送接口被调用，单据号: {}", order.getBillno());
+        
+        // 自动注入当前鉴权企业的 ID
+        String currentEntId = ErpContextHolder.getEntId();
+        if (StringUtils.isNotEmpty(currentEntId)) {
+            order.setEntid(currentEntId);
+        }
         
         if (order.getBillno() == null || order.getBillno().isEmpty()) {
             return AjaxResult.error("单据号不能为空");

@@ -139,6 +139,13 @@
     where BILLNO = #{billno,jdbcType=CHAR}
   </select>
   
+  <select id="selectByBillnoAndEntid" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from GSPRECHECK_PUTFOR
+    where BILLNO = #{billno,jdbcType=CHAR}
+      and ENTID = #{entid,jdbcType=CHAR}
+  </select>
+  
   <insert id="insertOrUpdate">
     MERGE INTO GSPRECHECK_PUTFOR t
     USING (SELECT #{billno,jdbcType=CHAR} AS BILLNO FROM DUAL) s

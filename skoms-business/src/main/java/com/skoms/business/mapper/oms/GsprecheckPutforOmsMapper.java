@@ -38,4 +38,12 @@ public interface GsprecheckPutforOmsMapper {
      * @return 影响行数
      */
     int insertOrUpdate(GsprecheckPutforOms record);
+    
+    /**
+     * 根据billno和企业ID查询质量复查申请
+     * @param billno billno
+     * @param entid 企业ID
+     * @return 质量复查申请
+     */
+    GsprecheckPutforOms selectByBillnoAndEntid(@Param("billno") String billno, @Param("entid") String entid);
 }

@@ -104,6 +104,12 @@ public class SyncDataServiceImpl implements ISyncDataService {
     
     @Override
     @DataSource(DataSourceType.MASTER)
+    public GsprecheckPutforOms selectOmsGsprecheckByBillnoAndEntid(String billno, String entid) {
+        return gsprecheckPutforOmsMapper.selectByBillnoAndEntid(billno, entid);
+    }
+    
+    @Override
+    @DataSource(DataSourceType.MASTER)
     @Transactional
     public void saveToOmsAndCreateErpTask(GsprecheckPutforOms data, Long bizId) {
         // A. 写入 OMS 业务表

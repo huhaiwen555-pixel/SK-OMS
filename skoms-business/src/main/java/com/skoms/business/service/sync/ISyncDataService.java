@@ -93,6 +93,15 @@ public interface ISyncDataService {
     GsprecheckPutforOms selectOmsGsprecheckByBillno(String billno);
     
     /**
+     * 从 OMS 根据 billno 和企业ID 查询质量复查申请
+     * 
+     * @param billno billno
+     * @param entid 企业ID
+     * @return 质量复查申请
+     */
+    GsprecheckPutforOms selectOmsGsprecheckByBillnoAndEntid(String billno, String entid);
+    
+    /**
      * 保存数据到 OMS 并创建 ERP 任务
      * 
      * @param data 数据
