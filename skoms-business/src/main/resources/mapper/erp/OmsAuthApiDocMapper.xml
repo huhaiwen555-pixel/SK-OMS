@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.skoms.business.mapper.erp.OmsAuthApiDocMapper">
+    
+    <resultMap type="OmsAuthApiDoc" id="OmsAuthApiDocResult">
+        <result property="sfentid"    column="SFENTID"    />
+        <result property="appkey"     column="APPKEY"     />
+        <result property="appsecret"  column="APPSECRET"  />
+        <result property="entid"      column="ENTID"      />
+        <result property="disabledapi" column="DISABLEDAPI" />
+        <result property="outtime"    column="OUTTIME"    />
+        <result property="callbackurl" column="CALLBACKURL" />
+        <result property="orgid"      column="ORGID"      />
+        <result property="createTime" column="ADDTIME"    />
+    </resultMap>
+
+    <sql id="selectOmsAuthApiDocVo">
+        select SFENTID, APPKEY, APPSECRET, ENTID, DISABLEDAPI, OUTTIME, CALLBACKURL, ORGID, ADDTIME from OMSAUTHAPIDOC
+    </sql>
+
+    <select id="selectOmsAuthApiDocByAppKey" parameterType="String" resultMap="OmsAuthApiDocResult">
+        <include refid="selectOmsAuthApiDocVo"/>
+        where APPKEY = #{appkey}
+    </select>
+    
+</mapper>
