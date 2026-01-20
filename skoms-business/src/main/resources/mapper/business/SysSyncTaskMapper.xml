@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.skoms.business.mapper.sync.SysSyncTaskMapper">
+    
+    <resultMap id="SysSyncTaskResult" type="com.skoms.business.domain.sync.SysSyncTask">
+        <id column="TASK_ID" jdbcType="DECIMAL" property="taskId" />
+        <result column="BIZ_TABLE" jdbcType="VARCHAR" property="bizTable" />
+        <result column="BIZ_ID" jdbcType="DECIMAL" property="bizId" />
+        <result column="TARGET_SYSTEM" jdbcType="VARCHAR" property="targetSystem" />
+        <result column="BIZ_ACTION" jdbcType="VARCHAR" property="bizAction" />
+        <result column="RETRY_COUNT" jdbcType="DECIMAL" property="retryCount" />
+        <result column="ERROR_MSG" jdbcType="VARCHAR" property="errorMsg" />
+        <result column="CREATE_TIME" jdbcType="DATE" property="createTime" />
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        TASK_ID, BIZ_TABLE, BIZ_ID, TARGET_SYSTEM, BIZ_ACTION, RETRY_COUNT, ERROR_MSG, CREATE_TIME
+    </sql>
+    
+    <!-- 查询待处理任务，使用 FOR UPDATE SKIP LOCKED 实现 Oracle 并发控制 -->
+    <select id="selectPendingTasks" resultMap="SysSyncTaskResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_TASK 
+        WHERE TARGET_SYSTEM = #{targetSystem,jdbcType=VARCHAR}
+        AND ROWNUM &lt;= #{limit}
+        ORDER BY TASK_ID ASC
+        FOR UPDATE SKIP LOCKED
+    </select>
+    
+    <!-- 按表名查询待处理任务，使用 FOR UPDATE SKIP LOCKED 实现 Oracle 并发控制 -->
+    <select id="selectPendingTasksByBizTable" resultMap="SysSyncTaskResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_TASK 
+        WHERE TARGET_SYSTEM = #{targetSystem,jdbcType=VARCHAR}
+        AND BIZ_TABLE = #{bizTable,jdbcType=VARCHAR}
+        AND ROWNUM &lt;= #{limit}
+        ORDER BY TASK_ID ASC
+        FOR UPDATE SKIP LOCKED
+    </select>
+    
+    <!-- 根据ID查询任务 -->
+    <select id="selectById" resultMap="SysSyncTaskResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_TASK
+        WHERE TASK_ID = #{taskId,jdbcType=DECIMAL}
+    </select>
+    
+    <!-- 根据业务表名和目标系统查询任务列表 -->
+    <select id="selectByBizTableAndTarget" resultMap="SysSyncTaskResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_TASK
+        WHERE BIZ_TABLE = #{bizTable,jdbcType=VARCHAR}
+        AND TARGET_SYSTEM = #{targetSystem,jdbcType=VARCHAR}
+        ORDER BY TASK_ID ASC
+    </select>
+    
+    <!-- 插入任务 -->
+    <insert id="insertTask">
+        INSERT INTO SYS_SYNC_TASK (TASK_ID, BIZ_TABLE, BIZ_ID, TARGET_SYSTEM, BIZ_ACTION, CREATE_TIME)
+        VALUES (SEQ_SYNC_TASK_ID.NEXTVAL, #{bizTable,jdbcType=VARCHAR}, #{bizId,jdbcType=DECIMAL}, 
+                #{targetSystem,jdbcType=VARCHAR}, #{bizAction,jdbcType=VARCHAR}, SYSDATE)
+    </insert>
+    
+    <!-- 批量插入任务 -->
+    <insert id="batchInsertTask">
+        INSERT ALL
+        <foreach collection="list" item="item">
+            INTO SYS_SYNC_TASK (TASK_ID, BIZ_TABLE, BIZ_ID, TARGET_SYSTEM, BIZ_ACTION, CREATE_TIME)
+            VALUES (SEQ_SYNC_TASK_ID.NEXTVAL, #{item.bizTable,jdbcType=VARCHAR}, #{item.bizId,jdbcType=DECIMAL}, 
+                    #{item.targetSystem,jdbcType=VARCHAR}, #{item.bizAction,jdbcType=VARCHAR}, SYSDATE)
+        </foreach>
+        SELECT 1 FROM DUAL
+    </insert>
+
+    <!-- 删除任务 -->
+    <delete id="deleteTask">
+        DELETE FROM SYS_SYNC_TASK WHERE TASK_ID = #{taskId,jdbcType=DECIMAL}
+    </delete>
+    
+    <!-- 更新任务重试次数和错误信息 -->
+    <update id="updateRetryInfo">
+        UPDATE SYS_SYNC_TASK 
+        SET RETRY_COUNT = #{retryCount,jdbcType=DECIMAL},
+            ERROR_MSG = #{errorMsg,jdbcType=VARCHAR}
+        WHERE TASK_ID = #{taskId,jdbcType=DECIMAL}
+    </update>
+
+    <insert id="moveToHistory" useGeneratedKeys="false">
+        insert into SYS_SYNC_HISTORY(orig_task_id, biz_table, biz_id, target_system, finish_time, sync_result)
+        select TASK_ID, BIZ_TABLE, BIZ_ID, TARGET_SYSTEM,SYSDATE, 'SUCCESS'
+        from SYS_SYNC_TASK where TASK_ID=#{param1,jdbcType=BIGINT}
+    </insert>
+</mapper>

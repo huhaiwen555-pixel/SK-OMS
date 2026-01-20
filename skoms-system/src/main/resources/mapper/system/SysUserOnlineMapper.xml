@@ -2,7 +2,7 @@
 <!DOCTYPE mapper
 PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="com.ruoyi.system.mapper.SysUserOnlineMapper">
+<mapper namespace="com.skoms.system.mapper.SysUserOnlineMapper">
 
 	<resultMap type="SysUserOnline" id="SysUserOnlineResult">
 		<id     property="sessionId"         column="sessionId"         />
@@ -15,7 +15,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		<result property="status"            column="status"            />
 		<result property="startTimestamp"    column="start_timestamp"   />
 		<result property="lastAccessTime"    column="last_access_time"  />
-		<result property="expireTime"        column="expire_time"       />
+		<result property="expireTime"        column="expire_time"       jdbcType="NUMERIC" />
 	</resultMap>
 	
 	<sql id="selectOnlineVo">
@@ -29,8 +29,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	</select>
 
 	<insert id="saveOnline" parameterType="SysUserOnline">
-		replace into sys_user_online(sessionId, login_name, dept_name, ipaddr, login_location, browser, os, status, start_timestamp, last_access_time, expire_time)
-        values (#{sessionId}, #{loginName}, #{deptName}, #{ipaddr}, #{loginLocation}, #{browser}, #{os}, #{status}, #{startTimestamp}, #{lastAccessTime}, #{expireTime})
+		MERGE INTO sys_user_online t
+		USING (SELECT #{sessionId} as sessionId FROM dual) s
+		ON (t.sessionId = s.sessionId)
+		WHEN MATCHED THEN
+			UPDATE SET login_name = #{loginName}, dept_name = #{deptName}, ipaddr = #{ipaddr}, login_location = #{loginLocation}, browser = #{browser}, os = #{os}, status = #{status}, start_timestamp = #{startTimestamp}, last_access_time = #{lastAccessTime}, expire_time = #{expireTime, jdbcType=NUMERIC}
+		WHEN NOT MATCHED THEN
+			INSERT (sessionId, login_name, dept_name, ipaddr, login_location, browser, os, status, start_timestamp, last_access_time, expire_time)
+			VALUES (#{sessionId}, #{loginName}, #{deptName}, #{ipaddr}, #{loginLocation}, #{browser}, #{os}, #{status}, #{startTimestamp}, #{lastAccessTime}, #{expireTime, jdbcType=NUMERIC})
 	</insert>
 	
  	<delete id="deleteOnlineById" parameterType="String">
@@ -41,10 +47,10 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		<include refid="selectOnlineVo"/>
 		<where>
 			<if test="ipaddr != null and ipaddr != ''">
-				AND ipaddr like concat('%', #{ipaddr}, '%')
+				AND ipaddr like '%' || #{ipaddr} || '%'
 			</if>
 			<if test="loginName != null and loginName != ''">
-				AND login_name like concat('%', #{loginName}, '%')
+				AND login_name like '%' || #{loginName} || '%'
 			</if>
 		</where>
 	</select>

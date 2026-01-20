@@ -1,7 +1,6 @@
 package com.skoms.common.utils;
 
 import java.util.Date;
-import java.util.HashMap;
 import java.util.Map;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -10,6 +9,7 @@ import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.apache.commons.codec.binary.Base64;
+import com.skoms.common.utils.uuid.IdUtils;
 
 /**
  * JWT工具类
@@ -61,7 +61,7 @@ public class JwtUtils
     public static String createJwt(String subject, Map<String, Object> claims)
     {
         JwtBuilder builder = Jwts.builder()
-                .setId(StringUtils.getUUID())
+                .setId(IdUtils.fastUUID())
                 .setSubject(subject)
                 .setIssuer("skoms")
                 .setIssuedAt(new Date());

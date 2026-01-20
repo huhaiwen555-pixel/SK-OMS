@@ -35,6 +35,12 @@
             <artifactId>skoms-common</artifactId>
         </dependency>
 
+        <!-- 业务模块 -->
+        <dependency>
+            <groupId>com.skoms</groupId>
+            <artifactId>skoms-business</artifactId>
+        </dependency>
+
     </dependencies>
 
 </project>

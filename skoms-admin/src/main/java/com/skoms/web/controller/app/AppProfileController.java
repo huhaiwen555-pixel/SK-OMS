@@ -34,7 +34,7 @@ import com.skoms.system.service.ISysUserService;
  * @author ruoyi
  */
 @RestController
-@RequestMapping("/system/user")
+@RequestMapping("/app/system/user")
 public class AppProfileController extends BaseController
 {
     private static final Logger log = LoggerFactory.getLogger(AppProfileController.class);

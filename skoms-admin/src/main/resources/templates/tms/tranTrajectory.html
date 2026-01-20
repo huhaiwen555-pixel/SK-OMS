@@ -36,69 +36,90 @@
     </div>
 </div>
 <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=951d487997e779af011bfed3cdc94094"></script>
+<script th:inline="javascript">
+    var rfbillcode = [[${rfbillcode}]];
+</script>
 <script>
     // JSAPI2.0 使用覆盖物动画必须先加载动画插件
     AMap.plugin('AMap.MoveAnimation', function(){
-        var marker, lineArr = [[112.586603,37.725951],[112.586603,37.725951],[112.596794,37.724383],[112.596794,37.724367],[112.594545,37.724354],[112.592739,37.724362]];
+        var marker, lineArr = [];
 
-        var map = new AMap.Map("container", {
-            resizeEnable: true,
-            center: [116.397428, 39.90923],
-            zoom: 17
-        });
-
-        marker = new AMap.Marker({
-            map: map,
-            position: [112.586603,37.725951],
-            icon: "https://a.amap.com/jsapi_demos/static/demo-center-v2/car.png",
-            offset: new AMap.Pixel(-13, -26),
-        });
-
-        // 绘制轨迹
-        var polyline = new AMap.Polyline({
-            map: map,
-            path: lineArr,
-            showDir:true,
-            strokeColor: "#28F",  //线颜色
-            // strokeOpacity: 1,     //线透明度
-            strokeWeight: 6,      //线宽
-            // strokeStyle: "solid"  //线样式
-        });
-
-        var passedPolyline = new AMap.Polyline({
-            map: map,
-            strokeColor: "#AF5",  //线颜色
-            strokeWeight: 6,      //线宽
-        });
-
-
-        marker.on('moving', function (e) {
-            passedPolyline.setPath(e.passedPath);
-            map.setCenter(e.target.getPosition(),true)
-        });
-
-        map.setFitView();
-
-        window.startAnimation = function startAnimation () {
-            marker.moveAlong(lineArr, {
-                // 每一段的时长
-                duration: 500,//可根据实际采集时间间隔设置
-                // JSAPI2.0 是否延道路自动设置角度在 moveAlong 里设置
-                autoRotation: true,
+        // 从后端获取轨迹数据
+        fetch('/tms/trajectory/getData/' + rfbillcode)
+            .then(response => response.json())
+            .then(data => {
+                lineArr = data;
+                if (lineArr.length === 0) {
+                    alert('没有找到该单据的轨迹数据');
+                    return;
+                }
+                initMap();
+            })
+            .catch(error => {
+                console.error('获取轨迹数据失败:', error);
+                alert('获取轨迹数据失败');
             });
-        };
 
-        window.pauseAnimation = function () {
-            marker.pauseMove();
-        };
+        function initMap() {
+            var map = new AMap.Map("container", {
+                resizeEnable: true,
+                center: lineArr[0],
+                zoom: 17
+            });
 
-        window.resumeAnimation = function () {
-            marker.resumeMove();
-        };
+            marker = new AMap.Marker({
+                map: map,
+                position: lineArr[0],
+                icon: "https://a.amap.com/jsapi_demos/static/demo-center-v2/car.png",
+                offset: new AMap.Pixel(-13, -26),
+            });
 
-        window.stopAnimation = function () {
-            marker.stopMove();
-        };
+            // 绘制轨迹
+            var polyline = new AMap.Polyline({
+                map: map,
+                path: lineArr,
+                showDir:true,
+                strokeColor: "#28F",  //线颜色
+                // strokeOpacity: 1,     //线透明度
+                strokeWeight: 6,      //线宽
+                // strokeStyle: "solid"  //线样式
+            });
+
+            var passedPolyline = new AMap.Polyline({
+                map: map,
+                strokeColor: "#AF5",  //线颜色
+                strokeWeight: 6,      //线宽
+            });
+
+
+            marker.on('moving', function (e) {
+                passedPolyline.setPath(e.passedPath);
+                map.setCenter(e.target.getPosition(),true)
+            });
+
+            map.setFitView();
+
+            window.startAnimation = function startAnimation () {
+                marker.moveAlong(lineArr, {
+                    // 每一段的时长
+                    duration: 3000,//可根据实际采集时间间隔设置
+                    // JSAPI2.0 是否延道路自动设置角度在 moveAlong 里设置
+                    autoRotation: true,
+                });
+            };
+
+            window.pauseAnimation = function () {
+                marker.pauseMove();
+            };
+
+            window.resumeAnimation = function () {
+                marker.resumeMove();
+            };
+
+            window.stopAnimation = function () {
+                marker.stopMove();
+            };
+        }
     });
 </script>
 </body>

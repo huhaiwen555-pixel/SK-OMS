@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.skoms.business.mapper.oms.GsprecheckPutforOmsMapper">
+  <resultMap id="BaseResultMap" type="com.skoms.business.domain.oms.GsprecheckPutforOms">
+    <id column="BILLNO" jdbcType="CHAR" property="billno" />
+    <id column="ENTID" jdbcType="CHAR" property="entid" />
+    <id column="BILLSN" jdbcType="DECIMAL" property="billsn" />
+    <result column="BILLCODE" jdbcType="VARCHAR" property="billcode" />
+    <result column="RULEID" jdbcType="CHAR" property="ruleid" />
+    <result column="DATES" jdbcType="CHAR" property="dates" />
+    <result column="ONTIME" jdbcType="CHAR" property="ontime" />
+    <result column="SYSDATES" jdbcType="CHAR" property="sysdates" />
+    <result column="GOODSID" jdbcType="CHAR" property="goodsid" />
+    <result column="UNIT" jdbcType="NVARCHAR" property="unit" />
+    <result column="WMSMEAS" jdbcType="DECIMAL" property="wmsmeas" />
+    <result column="ANGLEID" jdbcType="CHAR" property="angleid" />
+    <result column="NUM" jdbcType="DECIMAL" property="num" />
+    <result column="SUPPLIERSID" jdbcType="CHAR" property="suppliersid" />
+    <result column="SUPPDATE" jdbcType="CHAR" property="suppdate" />
+    <result column="RECHKREASON" jdbcType="NVARCHAR" property="rechkreason" />
+    <result column="ACCEPTID" jdbcType="CHAR" property="acceptid" />
+    <result column="APPLICANTID" jdbcType="CHAR" property="applicantid" />
+    <result column="YANSRQ" jdbcType="CHAR" property="yansrq" />
+    <result column="RECHKRESULT" jdbcType="NVARCHAR" property="rechkresult" />
+    <result column="RECHKID" jdbcType="CHAR" property="rechkid" />
+    <result column="RECHKDATE" jdbcType="CHAR" property="rechkdate" />
+    <result column="OPINION" jdbcType="NVARCHAR" property="opinion" />
+    <result column="RFBILLNO" jdbcType="CHAR" property="rfbillno" />
+    <result column="RFBILLCODE" jdbcType="VARCHAR" property="rfbillcode" />
+    <result column="RFBILLSN" jdbcType="DECIMAL" property="rfbillsn" />
+    <result column="RFRULEID" jdbcType="CHAR" property="rfruleid" />
+    <result column="REBILLNO" jdbcType="CHAR" property="rebillno" />
+    <result column="REBILLCODE" jdbcType="VARCHAR" property="rebillcode" />
+    <result column="REBILLSN" jdbcType="DECIMAL" property="rebillsn" />
+    <result column="RERULEID" jdbcType="CHAR" property="reruleid" />
+    <result column="ISEND" jdbcType="CHAR" property="isend" />
+    <result column="ISDONE" jdbcType="CHAR" property="isdone" />
+    <result column="REMARK" jdbcType="NVARCHAR" property="remark" />
+    <result column="SUMMARIES" jdbcType="NVARCHAR" property="summaries" />
+    <result column="CAOZY" jdbcType="CHAR" property="caozy" />
+    <result column="ORGID" jdbcType="CHAR" property="orgid" />
+    <result column="DEPTID" jdbcType="CHAR" property="deptid" />
+    <result column="HOUSEID" jdbcType="CHAR" property="houseid" />
+    <result column="ROOMID" jdbcType="CHAR" property="roomid" />
+    <result column="GSPRESULTS" jdbcType="DECIMAL" property="gspresults" />
+    <result column="BILLSORT" jdbcType="DECIMAL" property="billsort" />
+    <result column="DJLX" jdbcType="NVARCHAR" property="djlx" />
+    <result column="ZHUG" jdbcType="CHAR" property="zhug" />
+    <result column="CLRQ" jdbcType="CHAR" property="clrq" />
+    <result column="ZLBID" jdbcType="CHAR" property="zlbid" />
+    <result column="IS_TSCL" jdbcType="CHAR" property="isTscl" />
+    <result column="IS_YKWC" jdbcType="CHAR" property="isYkwc" />
+    <result column="BEACTIVE" jdbcType="CHAR" property="beactive" />
+    <result column="BATCHCODE" jdbcType="VARCHAR" property="batchcode" />
+    <result column="PRODUCEDATE" jdbcType="CHAR" property="producedate" />
+    <result column="VALDATE" jdbcType="CHAR" property="valdate" />
+    <result column="WMSBILLNO" jdbcType="VARCHAR" property="wmsbillno" />
+    <result column="WMSBILLCODE" jdbcType="VARCHAR" property="wmsbillcode" />
+    <result column="OWNERID" jdbcType="VARCHAR" property="ownerid" />
+  </resultMap>
+  
+  <sql id="Base_Column_List">
+    BILLNO, ENTID, BILLCODE, RULEID, DATES, ONTIME, SYSDATES, GOODSID, UNIT, WMSMEAS, 
+    ANGLEID, NUM, SUPPLIERSID, SUPPDATE, RECHKREASON, ACCEPTID, APPLICANTID, YANSRQ, 
+    RECHKRESULT, RECHKID, RECHKDATE, OPINION, RFBILLNO, RFBILLCODE, RFBILLSN, RFRULEID, 
+    REBILLNO, REBILLCODE, REBILLSN, RERULEID, ISEND, ISDONE, REMARK, SUMMARIES, CAOZY, 
+    ORGID, DEPTID, HOUSEID, ROOMID, GSPRESULTS, BILLSN, BILLSORT, DJLX, ZHUG, CLRQ, 
+    ZLBID, IS_TSCL, IS_YKWC, BEACTIVE, BATCHCODE, PRODUCEDATE, VALDATE, WMSBILLNO, 
+    WMSBILLCODE, OWNERID
+  </sql>
+  
+  <insert id="insert" parameterType="com.skoms.business.domain.oms.GsprecheckPutforOms">
+    insert into GSPRECHECK_PUTFOR (BILLNO, ENTID, BILLCODE, RULEID, DATES, ONTIME, SYSDATES, 
+      GOODSID, UNIT, WMSMEAS, ANGLEID, NUM, SUPPLIERSID, SUPPDATE, RECHKREASON, ACCEPTID, 
+      APPLICANTID, YANSRQ, RECHKRESULT, RECHKID, RECHKDATE, OPINION, RFBILLNO, RFBILLCODE, 
+      RFBILLSN, RFRULEID, REBILLNO, REBILLCODE, REBILLSN, RERULEID, ISEND, ISDONE, REMARK, 
+      SUMMARIES, CAOZY, ORGID, DEPTID, HOUSEID, ROOMID, GSPRESULTS, BILLSN, BILLSORT, DJLX, 
+      ZHUG, CLRQ, ZLBID, IS_TSCL, IS_YKWC, BEACTIVE, BATCHCODE, PRODUCEDATE, VALDATE, 
+      WMSBILLNO, WMSBILLCODE, OWNERID)
+    values (#{billno,jdbcType=CHAR}, #{entid,jdbcType=CHAR}, #{billcode,jdbcType=VARCHAR}, 
+      #{ruleid,jdbcType=CHAR}, #{dates,jdbcType=CHAR}, #{ontime,jdbcType=CHAR}, 
+      #{sysdates,jdbcType=CHAR}, #{goodsid,jdbcType=CHAR}, #{unit,jdbcType=NVARCHAR}, 
+      #{wmsmeas,jdbcType=DECIMAL}, #{angleid,jdbcType=CHAR}, #{num,jdbcType=DECIMAL}, 
+      #{suppliersid,jdbcType=CHAR}, #{suppdate,jdbcType=CHAR}, #{rechkreason,jdbcType=NVARCHAR}, 
+      #{acceptid,jdbcType=CHAR}, #{applicantid,jdbcType=CHAR}, #{yansrq,jdbcType=CHAR}, 
+      #{rechkresult,jdbcType=NVARCHAR}, #{rechkid,jdbcType=CHAR}, #{rechkdate,jdbcType=CHAR}, 
+      #{opinion,jdbcType=NVARCHAR}, #{rfbillno,jdbcType=CHAR}, #{rfbillcode,jdbcType=VARCHAR}, 
+      #{rfbillsn,jdbcType=DECIMAL}, #{rfruleid,jdbcType=CHAR}, #{rebillno,jdbcType=CHAR}, 
+      #{rebillcode,jdbcType=VARCHAR}, #{rebillsn,jdbcType=DECIMAL}, #{reruleid,jdbcType=CHAR}, 
+      #{isend,jdbcType=CHAR}, #{isdone,jdbcType=CHAR}, #{remark,jdbcType=NVARCHAR}, 
+      #{summaries,jdbcType=NVARCHAR}, #{caozy,jdbcType=CHAR}, #{orgid,jdbcType=CHAR}, 
+      #{deptid,jdbcType=CHAR}, #{houseid,jdbcType=CHAR}, #{roomid,jdbcType=CHAR}, 
+      #{gspresults,jdbcType=DECIMAL}, #{billsn,jdbcType=DECIMAL}, #{billsort,jdbcType=DECIMAL}, 
+      #{djlx,jdbcType=NVARCHAR}, #{zhug,jdbcType=CHAR}, #{clrq,jdbcType=CHAR}, 
+      #{zlbid,jdbcType=CHAR}, #{isTscl,jdbcType=CHAR}, #{isYkwc,jdbcType=CHAR}, 
+      #{beactive,jdbcType=CHAR}, #{batchcode,jdbcType=VARCHAR}, #{producedate,jdbcType=CHAR}, 
+      #{valdate,jdbcType=CHAR}, #{wmsbillno,jdbcType=VARCHAR}, #{wmsbillcode,jdbcType=VARCHAR}, 
+      #{ownerid,jdbcType=VARCHAR})
+  </insert>
+  
+  <insert id="batchInsert" useGeneratedKeys="false">
+    insert all 
+    <foreach collection="list" item="item">
+      into GSPRECHECK_PUTFOR
+      (BILLNO, ENTID, BILLCODE, RULEID, DATES, ONTIME, SYSDATES, GOODSID, UNIT, WMSMEAS, 
+        ANGLEID, NUM, SUPPLIERSID, SUPPDATE, RECHKREASON, ACCEPTID, APPLICANTID, YANSRQ, 
+        RECHKRESULT, RECHKID, RECHKDATE, OPINION, RFBILLNO, RFBILLCODE, RFBILLSN, RFRULEID, 
+        REBILLNO, REBILLCODE, REBILLSN, RERULEID, ISEND, ISDONE, REMARK, SUMMARIES, CAOZY, 
+        ORGID, DEPTID, HOUSEID, ROOMID, GSPRESULTS, BILLSN, BILLSORT, DJLX, ZHUG, CLRQ, 
+        ZLBID, IS_TSCL, IS_YKWC, BEACTIVE, BATCHCODE, PRODUCEDATE, VALDATE, WMSBILLNO, 
+        WMSBILLCODE, OWNERID)
+      values
+      (#{item.billno,jdbcType=CHAR}, #{item.entid,jdbcType=CHAR}, #{item.billcode,jdbcType=VARCHAR}, 
+        #{item.ruleid,jdbcType=CHAR}, #{item.dates,jdbcType=CHAR}, #{item.ontime,jdbcType=CHAR}, 
+        #{item.sysdates,jdbcType=CHAR}, #{item.goodsid,jdbcType=CHAR}, #{item.unit,jdbcType=NVARCHAR}, 
+        #{item.wmsmeas,jdbcType=DECIMAL}, #{item.angleid,jdbcType=CHAR}, #{item.num,jdbcType=DECIMAL}, 
+        #{item.suppliersid,jdbcType=CHAR}, #{item.suppdate,jdbcType=CHAR}, #{item.rechkreason,jdbcType=NVARCHAR}, 
+        #{item.acceptid,jdbcType=CHAR}, #{item.applicantid,jdbcType=CHAR}, #{item.yansrq,jdbcType=CHAR}, 
+        #{item.rechkresult,jdbcType=NVARCHAR}, #{item.rechkid,jdbcType=CHAR}, #{item.rechkdate,jdbcType=CHAR}, 
+        #{item.opinion,jdbcType=NVARCHAR}, #{item.rfbillno,jdbcType=CHAR}, #{item.rfbillcode,jdbcType=VARCHAR}, 
+        #{item.rfbillsn,jdbcType=DECIMAL}, #{item.rfruleid,jdbcType=CHAR}, #{item.rebillno,jdbcType=CHAR}, 
+        #{item.rebillcode,jdbcType=VARCHAR}, #{item.rebillsn,jdbcType=DECIMAL}, #{item.reruleid,jdbcType=CHAR}, 
+        #{item.isend,jdbcType=CHAR}, #{item.isdone,jdbcType=CHAR}, #{item.remark,jdbcType=NVARCHAR}, 
+        #{item.summaries,jdbcType=NVARCHAR}, #{item.caozy,jdbcType=CHAR}, #{item.orgid,jdbcType=CHAR}, 
+        #{item.deptid,jdbcType=CHAR}, #{item.houseid,jdbcType=CHAR}, #{item.roomid,jdbcType=CHAR}, 
+        #{item.gspresults,jdbcType=DECIMAL}, #{item.billsn,jdbcType=DECIMAL}, #{item.billsort,jdbcType=DECIMAL}, 
+        #{item.djlx,jdbcType=NVARCHAR}, #{item.zhug,jdbcType=CHAR}, #{item.clrq,jdbcType=CHAR}, 
+        #{item.zlbid,jdbcType=CHAR}, #{item.isTscl,jdbcType=CHAR}, #{item.isYkwc,jdbcType=CHAR}, 
+        #{item.beactive,jdbcType=CHAR}, #{item.batchcode,jdbcType=VARCHAR}, #{item.producedate,jdbcType=CHAR}, 
+        #{item.valdate,jdbcType=CHAR}, #{item.wmsbillno,jdbcType=VARCHAR}, #{item.wmsbillcode,jdbcType=VARCHAR}, 
+        #{item.ownerid,jdbcType=VARCHAR})
+    </foreach>
+    select 1 from dual
+  </insert>
+  
+  <select id="selectByBillno" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/>
+    from GSPRECHECK_PUTFOR
+    where BILLNO = #{billno,jdbcType=CHAR}
+  </select>
+  
+  <insert id="insertOrUpdate">
+    MERGE INTO GSPRECHECK_PUTFOR t
+    USING (SELECT #{billno,jdbcType=CHAR} AS BILLNO FROM DUAL) s
+    ON (t.BILLNO = s.BILLNO)
+    WHEN MATCHED THEN
+      UPDATE SET
+        BILLCODE = #{billcode,jdbcType=VARCHAR},
+        RULEID = #{ruleid,jdbcType=CHAR},
+        DATES = #{dates,jdbcType=CHAR},
+        ONTIME = #{ontime,jdbcType=CHAR},
+        SYSDATES = #{sysdates,jdbcType=CHAR},
+        GOODSID = #{goodsid,jdbcType=CHAR},
+        UNIT = #{unit,jdbcType=NVARCHAR},
+        WMSMEAS = #{wmsmeas,jdbcType=DECIMAL},
+        ANGLEID = #{angleid,jdbcType=CHAR},
+        NUM = #{num,jdbcType=DECIMAL},
+        SUPPLIERSID = #{suppliersid,jdbcType=CHAR},
+        SUPPDATE = #{suppdate,jdbcType=CHAR},
+        RECHKREASON = #{rechkreason,jdbcType=NVARCHAR},
+        ACCEPTID = #{acceptid,jdbcType=CHAR},
+        APPLICANTID = #{applicantid,jdbcType=CHAR},
+        YANSRQ = #{yansrq,jdbcType=CHAR},
+        RECHKRESULT = #{rechkresult,jdbcType=NVARCHAR},
+        RECHKID = #{rechkid,jdbcType=CHAR},
+        RECHKDATE = #{rechkdate,jdbcType=CHAR},
+        OPINION = #{opinion,jdbcType=NVARCHAR},
+        RFBILLNO = #{rfbillno,jdbcType=CHAR},
+        RFBILLCODE = #{rfbillcode,jdbcType=VARCHAR},
+        RFBILLSN = #{rfbillsn,jdbcType=DECIMAL},
+        RFRULEID = #{rfruleid,jdbcType=CHAR},
+        REBILLNO = #{rebillno,jdbcType=CHAR},
+        REBILLCODE = #{rebillcode,jdbcType=VARCHAR},
+        REBILLSN = #{rebillsn,jdbcType=DECIMAL},
+        RERULEID = #{reruleid,jdbcType=CHAR},
+        ISEND = #{isend,jdbcType=CHAR},
+        ISDONE = #{isdone,jdbcType=CHAR},
+        REMARK = #{remark,jdbcType=NVARCHAR},
+        SUMMARIES = #{summaries,jdbcType=NVARCHAR},
+        CAOZY = #{caozy,jdbcType=CHAR},
+        ORGID = #{orgid,jdbcType=CHAR},
+        DEPTID = #{deptid,jdbcType=CHAR},
+        HOUSEID = #{houseid,jdbcType=CHAR},
+        ROOMID = #{roomid,jdbcType=CHAR},
+        GSPRESULTS = #{gspresults,jdbcType=DECIMAL},
+        BILLSN = #{billsn,jdbcType=DECIMAL},
+        BILLSORT = #{billsort,jdbcType=DECIMAL},
+        DJLX = #{djlx,jdbcType=NVARCHAR},
+        ZHUG = #{zhug,jdbcType=CHAR},
+        CLRQ = #{clrq,jdbcType=CHAR},
+        ZLBID = #{zlbid,jdbcType=CHAR},
+        IS_TSCL = #{isTscl,jdbcType=CHAR},
+        IS_YKWC = #{isYkwc,jdbcType=CHAR},
+        BEACTIVE = #{beactive,jdbcType=CHAR},
+        BATCHCODE = #{batchcode,jdbcType=VARCHAR},
+        PRODUCEDATE = #{producedate,jdbcType=CHAR},
+        VALDATE = #{valdate,jdbcType=CHAR},
+        WMSBILLNO = #{wmsbillno,jdbcType=VARCHAR},
+        WMSBILLCODE = #{wmsbillcode,jdbcType=VARCHAR},
+        OWNERID = #{ownerid,jdbcType=VARCHAR}
+    WHEN NOT MATCHED THEN
+      INSERT (BILLNO, ENTID, BILLCODE, RULEID, DATES, ONTIME, SYSDATES, GOODSID, UNIT, WMSMEAS, 
+              ANGLEID, NUM, SUPPLIERSID, SUPPDATE, RECHKREASON, ACCEPTID, APPLICANTID, YANSRQ, 
+              RECHKRESULT, RECHKID, RECHKDATE, OPINION, RFBILLNO, RFBILLCODE, RFBILLSN, RFRULEID, 
+              REBILLNO, REBILLCODE, REBILLSN, RERULEID, ISEND, ISDONE, REMARK, SUMMARIES, CAOZY, 
+              ORGID, DEPTID, HOUSEID, ROOMID, GSPRESULTS, BILLSN, BILLSORT, DJLX, ZHUG, CLRQ, 
+              ZLBID, IS_TSCL, IS_YKWC, BEACTIVE, BATCHCODE, PRODUCEDATE, VALDATE, WMSBILLNO, 
+              WMSBILLCODE, OWNERID)
+      VALUES (#{billno,jdbcType=CHAR}, #{entid,jdbcType=CHAR}, #{billcode,jdbcType=VARCHAR}, 
+              #{ruleid,jdbcType=CHAR}, #{dates,jdbcType=CHAR}, #{ontime,jdbcType=CHAR}, 
+              #{sysdates,jdbcType=CHAR}, #{goodsid,jdbcType=CHAR}, #{unit,jdbcType=NVARCHAR}, 
+              #{wmsmeas,jdbcType=DECIMAL}, #{angleid,jdbcType=CHAR}, #{num,jdbcType=DECIMAL}, 
+              #{suppliersid,jdbcType=CHAR}, #{suppdate,jdbcType=CHAR}, #{rechkreason,jdbcType=NVARCHAR}, 
+              #{acceptid,jdbcType=CHAR}, #{applicantid,jdbcType=CHAR}, #{yansrq,jdbcType=CHAR}, 
+              #{rechkresult,jdbcType=NVARCHAR}, #{rechkid,jdbcType=CHAR}, #{rechkdate,jdbcType=CHAR}, 
+              #{opinion,jdbcType=NVARCHAR}, #{rfbillno,jdbcType=CHAR}, #{rfbillcode,jdbcType=VARCHAR}, 
+              #{rfbillsn,jdbcType=DECIMAL}, #{rfruleid,jdbcType=CHAR}, #{rebillno,jdbcType=CHAR}, 
+              #{rebillcode,jdbcType=VARCHAR}, #{rebillsn,jdbcType=DECIMAL}, #{reruleid,jdbcType=CHAR}, 
+              #{isend,jdbcType=CHAR}, #{isdone,jdbcType=CHAR}, #{remark,jdbcType=NVARCHAR}, 
+              #{summaries,jdbcType=NVARCHAR}, #{caozy,jdbcType=CHAR}, #{orgid,jdbcType=CHAR}, 
+              #{deptid,jdbcType=CHAR}, #{houseid,jdbcType=CHAR}, #{roomid,jdbcType=CHAR}, 
+              #{gspresults,jdbcType=DECIMAL}, #{billsn,jdbcType=DECIMAL}, #{billsort,jdbcType=DECIMAL}, 
+              #{djlx,jdbcType=NVARCHAR}, #{zhug,jdbcType=CHAR}, #{clrq,jdbcType=CHAR}, 
+              #{zlbid,jdbcType=CHAR}, #{isTscl,jdbcType=CHAR}, #{isYkwc,jdbcType=CHAR}, 
+              #{beactive,jdbcType=CHAR}, #{batchcode,jdbcType=VARCHAR}, #{producedate,jdbcType=CHAR}, 
+              #{valdate,jdbcType=CHAR}, #{wmsbillno,jdbcType=VARCHAR}, #{wmsbillcode,jdbcType=VARCHAR}, 
+              #{ownerid,jdbcType=VARCHAR})
+  </insert>
+</mapper>

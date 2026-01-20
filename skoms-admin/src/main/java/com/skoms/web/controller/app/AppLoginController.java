@@ -4,11 +4,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+import com.skoms.common.utils.uuid.IdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import com.skoms.common.constant.Constants;
 import com.skoms.common.constant.UserConstants;
 import com.skoms.common.core.controller.BaseController;
@@ -40,6 +39,7 @@ import com.skoms.system.service.ISysUserService;
  * @author ruoyi
  */
 @RestController
+@RequestMapping("/app")
 public class AppLoginController extends BaseController
 {
     @Autowired
@@ -195,7 +195,7 @@ public class AppLoginController extends BaseController
         Map<String, Object> result = new HashMap<>();
         result.put("captchaEnabled", false);
         result.put("img", "");
-        result.put("uuid", StringUtils.getUUID());
+        result.put("uuid", IdUtils.fastUUID());
         return AjaxResult.success(result);
     }
 

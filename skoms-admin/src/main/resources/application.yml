@@ -16,7 +16,7 @@ ruoyi:
 # 开发环境配置
 server:
   # 服务器的HTTP端口，默认为80
-  port: 80
+  port: 9222
   servlet:
     # 应用的访问路径
     context-path: /
@@ -81,10 +81,13 @@ mybatis:
   mapperLocations: classpath*:mapper/**/*Mapper.xml
   # 加载全局的配置文件
   configLocation: classpath:mybatis/mybatis-config.xml
+  # Oracle数据库NULL值处理
+  configuration:
+    jdbc-type-for-null: 'NULL'
 
 # PageHelper分页插件
 pagehelper:
-  helperDialect: mysql
+  helperDialect: oracle
   supportMethodsArguments: true
   params: count=countSql
 

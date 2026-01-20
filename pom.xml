@@ -31,6 +31,7 @@
         <poi.version>4.1.2</poi.version>
         <velocity.version>2.3</velocity.version>
         <jwt.version>0.9.1</jwt.version>
+        <oracle.version>21.1.0.0</oracle.version>
         <!-- override dependency version -->
         <tomcat.version>9.0.112</tomcat.version>
         <logback.version>1.2.13</logback.version>
@@ -202,17 +203,17 @@
                 <version>${jwt.version}</version>
             </dependency>
 
+            <!-- Oracle驱动 -->
+            <dependency>
+                <groupId>com.oracle.database.jdbc</groupId>
+                <artifactId>ojdbc8</artifactId>
+                <version>${oracle.version}</version>
+            </dependency>
+
             <!-- 定时任务-->
             <dependency>
                 <groupId>com.skoms</groupId>
                 <artifactId>skoms-quartz</artifactId>
-                <version>${skoms.version}</version>
-            </dependency>
-
-            <!-- 代码生成-->
-            <dependency>
-                <groupId>com.skoms</groupId>
-                <artifactId>skoms-generator</artifactId>
                 <version>${skoms.version}</version>
             </dependency>
 
@@ -237,6 +238,12 @@
                 <version>${skoms.version}</version>
             </dependency>
 
+            <dependency>
+                <groupId>com.skoms</groupId>
+                <artifactId>skoms-business</artifactId>
+                <version>${skoms.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -245,8 +252,8 @@
         <module>skoms-framework</module>
         <module>skoms-system</module>
         <module>skoms-quartz</module>
-        <module>skoms-generator</module>
         <module>skoms-common</module>
+        <module>skoms-business</module>
     </modules>
     <packaging>pom</packaging>
 

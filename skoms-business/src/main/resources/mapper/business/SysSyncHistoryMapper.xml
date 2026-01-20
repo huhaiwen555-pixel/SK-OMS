@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.skoms.business.mapper.sync.SysSyncHistoryMapper">
+    
+    <resultMap id="SysSyncHistoryResult" type="com.skoms.business.domain.sync.SysSyncHistory">
+        <id column="HISTORY_ID" jdbcType="DECIMAL" property="historyId" />
+        <result column="ORIG_TASK_ID" jdbcType="DECIMAL" property="origTaskId" />
+        <result column="BIZ_TABLE" jdbcType="VARCHAR" property="bizTable" />
+        <result column="BIZ_ID" jdbcType="DECIMAL" property="bizId" />
+        <result column="TARGET_SYSTEM" jdbcType="VARCHAR" property="targetSystem" />
+        <result column="FINISH_TIME" jdbcType="DATE" property="finishTime" />
+        <result column="SYNC_RESULT" jdbcType="VARCHAR" property="syncResult" />
+    </resultMap>
+    
+    <sql id="Base_Column_List">
+        HISTORY_ID, ORIG_TASK_ID, BIZ_TABLE, BIZ_ID, TARGET_SYSTEM, FINISH_TIME, SYNC_RESULT
+    </sql>
+    
+    <!-- 根据ID查询历史记录 -->
+    <select id="selectById" resultMap="SysSyncHistoryResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_HISTORY
+        WHERE HISTORY_ID = #{historyId,jdbcType=DECIMAL}
+    </select>
+    
+    <!-- 根据原任务ID查询历史记录 -->
+    <select id="selectByOrigTaskId" resultMap="SysSyncHistoryResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_HISTORY
+        WHERE ORIG_TASK_ID = #{origTaskId,jdbcType=DECIMAL}
+        ORDER BY HISTORY_ID DESC
+    </select>
+    
+    <!-- 根据业务表名和目标系统查询历史记录 -->
+    <select id="selectByBizTableAndTarget" resultMap="SysSyncHistoryResult">
+        SELECT <include refid="Base_Column_List"/>
+        FROM SYS_SYNC_HISTORY
+        WHERE BIZ_TABLE = #{bizTable,jdbcType=VARCHAR}
+        AND TARGET_SYSTEM = #{targetSystem,jdbcType=VARCHAR}
+        ORDER BY HISTORY_ID DESC
+    </select>
+    
+    <!-- 插入历史记录 -->
+    <insert id="insert">
+        INSERT INTO SYS_SYNC_HISTORY (HISTORY_ID, ORIG_TASK_ID, BIZ_TABLE, BIZ_ID, TARGET_SYSTEM, FINISH_TIME, SYNC_RESULT)
+        VALUES (SEQ_SYNC_HIST_ID.NEXTVAL, #{origTaskId,jdbcType=DECIMAL}, #{bizTable,jdbcType=VARCHAR}, 
+                #{bizId,jdbcType=DECIMAL}, #{targetSystem,jdbcType=VARCHAR}, SYSDATE, #{syncResult,jdbcType=VARCHAR})
+    </insert>
+    
+</mapper>

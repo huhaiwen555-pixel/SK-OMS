@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.skoms.business.mapper.wms.TmsTrafficlonlatWmsMapper">
+  <resultMap id="BaseResultMap" type="com.skoms.business.domain.wms.TmsTrafficlonlatWms">
+    <!--@mbg.generated-->
+    <!--@Table TMS_TRAFFICLONLAT-->
+    <result column="ENTID" jdbcType="CHAR" property="entid" />
+    <result column="ORGID" jdbcType="CHAR" property="orgid" />
+    <result column="BILLNO" jdbcType="CHAR" property="billno" />
+    <result column="CARID" jdbcType="CHAR" property="carid" />
+    <result column="CARNO" jdbcType="VARCHAR" property="carno" />
+    <result column="RFBILLNO" jdbcType="CHAR" property="rfbillno" />
+    <result column="RFBILLCODE" jdbcType="VARCHAR" property="rfbillcode" />
+    <result column="REBILLNO" jdbcType="CHAR" property="rebillno" />
+    <result column="REBILLCODE" jdbcType="VARCHAR" property="rebillcode" />
+    <result column="DIRECTION" jdbcType="VARCHAR" property="direction" />
+    <result column="SPEED" jdbcType="DECIMAL" property="speed" />
+    <result column="LON" jdbcType="VARCHAR" property="lon" />
+    <result column="LAT" jdbcType="VARCHAR" property="lat" />
+    <result column="PROVINCE" jdbcType="VARCHAR" property="province" />
+    <result column="CITY" jdbcType="VARCHAR" property="city" />
+    <result column="COUNTY" jdbcType="VARCHAR" property="county" />
+    <result column="ADDRESS" jdbcType="VARCHAR" property="address" />
+    <result column="OIL" jdbcType="VARCHAR" property="oil" />
+    <result column="ODOMETER" jdbcType="VARCHAR" property="odometer" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="CREATETIME" jdbcType="CHAR" property="createtime" />
+    <result column="IMEI" jdbcType="VARCHAR" property="imei" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    <!--@mbg.generated-->
+    ENTID, ORGID, BILLNO, CARID, CARNO, RFBILLNO, RFBILLCODE, REBILLNO, REBILLCODE, DIRECTION, 
+    SPEED, LON, LAT, PROVINCE, CITY, COUNTY, ADDRESS, OIL, ODOMETER, REMARK, CREATETIME, 
+    IMEI
+  </sql>
+  <insert id="insert" parameterType="com.skoms.business.domain.wms.TmsTrafficlonlatWms">
+    <!--@mbg.generated-->
+    insert into TMS_TRAFFICLONLAT (ENTID, ORGID, BILLNO, 
+      CARID, CARNO, RFBILLNO, RFBILLCODE, 
+      REBILLNO, REBILLCODE, DIRECTION, 
+      SPEED, LON, LAT, PROVINCE, 
+      CITY, COUNTY, ADDRESS, 
+      OIL, ODOMETER, REMARK, 
+      CREATETIME, IMEI)
+    values (#{entid,jdbcType=CHAR}, #{orgid,jdbcType=CHAR}, #{billno,jdbcType=CHAR}, 
+      #{carid,jdbcType=CHAR}, #{carno,jdbcType=VARCHAR}, #{rfbillno,jdbcType=CHAR}, #{rfbillcode,jdbcType=VARCHAR}, 
+      #{rebillno,jdbcType=CHAR}, #{rebillcode,jdbcType=VARCHAR}, #{direction,jdbcType=VARCHAR}, 
+      #{speed,jdbcType=DECIMAL}, #{lon,jdbcType=VARCHAR}, #{lat,jdbcType=VARCHAR}, #{province,jdbcType=VARCHAR}, 
+      #{city,jdbcType=VARCHAR}, #{county,jdbcType=VARCHAR}, #{address,jdbcType=VARCHAR}, 
+      #{oil,jdbcType=VARCHAR}, #{odometer,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{createtime,jdbcType=CHAR}, #{imei,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.skoms.business.domain.wms.TmsTrafficlonlatWms">
+    <!--@mbg.generated-->
+    insert into TMS_TRAFFICLONLAT
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="entid != null">
+        ENTID,
+      </if>
+      <if test="orgid != null">
+        ORGID,
+      </if>
+      <if test="billno != null">
+        BILLNO,
+      </if>
+      <if test="carid != null">
+        CARID,
+      </if>
+      <if test="carno != null">
+        CARNO,
+      </if>
+      <if test="rfbillno != null">
+        RFBILLNO,
+      </if>
+      <if test="rfbillcode != null">
+        RFBILLCODE,
+      </if>
+      <if test="rebillno != null">
+        REBILLNO,
+      </if>
+      <if test="rebillcode != null">
+        REBILLCODE,
+      </if>
+      <if test="direction != null">
+        DIRECTION,
+      </if>
+      <if test="speed != null">
+        SPEED,
+      </if>
+      <if test="lon != null">
+        LON,
+      </if>
+      <if test="lat != null">
+        LAT,
+      </if>
+      <if test="province != null">
+        PROVINCE,
+      </if>
+      <if test="city != null">
+        CITY,
+      </if>
+      <if test="county != null">
+        COUNTY,
+      </if>
+      <if test="address != null">
+        ADDRESS,
+      </if>
+      <if test="oil != null">
+        OIL,
+      </if>
+      <if test="odometer != null">
+        ODOMETER,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="createtime != null">
+        CREATETIME,
+      </if>
+      <if test="imei != null">
+        IMEI,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="entid != null">
+        #{entid,jdbcType=CHAR},
+      </if>
+      <if test="orgid != null">
+        #{orgid,jdbcType=CHAR},
+      </if>
+      <if test="billno != null">
+        #{billno,jdbcType=CHAR},
+      </if>
+      <if test="carid != null">
+        #{carid,jdbcType=CHAR},
+      </if>
+      <if test="carno != null">
+        #{carno,jdbcType=VARCHAR},
+      </if>
+      <if test="rfbillno != null">
+        #{rfbillno,jdbcType=CHAR},
+      </if>
+      <if test="rfbillcode != null">
+        #{rfbillcode,jdbcType=VARCHAR},
+      </if>
+      <if test="rebillno != null">
+        #{rebillno,jdbcType=CHAR},
+      </if>
+      <if test="rebillcode != null">
+        #{rebillcode,jdbcType=VARCHAR},
+      </if>
+      <if test="direction != null">
+        #{direction,jdbcType=VARCHAR},
+      </if>
+      <if test="speed != null">
+        #{speed,jdbcType=DECIMAL},
+      </if>
+      <if test="lon != null">
+        #{lon,jdbcType=VARCHAR},
+      </if>
+      <if test="lat != null">
+        #{lat,jdbcType=VARCHAR},
+      </if>
+      <if test="province != null">
+        #{province,jdbcType=VARCHAR},
+      </if>
+      <if test="city != null">
+        #{city,jdbcType=VARCHAR},
+      </if>
+      <if test="county != null">
+        #{county,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="oil != null">
+        #{oil,jdbcType=VARCHAR},
+      </if>
+      <if test="odometer != null">
+        #{odometer,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="createtime != null">
+        #{createtime,jdbcType=CHAR},
+      </if>
+      <if test="imei != null">
+        #{imei,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <insert id="batchInsert" useGeneratedKeys="false">
+    <!--@mbg.generated-->
+    insert all 
+    <foreach collection="list" item="item">
+      into TMS_TRAFFICLONLAT
+      (ENTID, ORGID, BILLNO, CARID, CARNO, RFBILLNO, RFBILLCODE, REBILLNO, REBILLCODE, 
+        DIRECTION, SPEED, LON, LAT, PROVINCE, CITY, COUNTY, ADDRESS, OIL, ODOMETER, REMARK, 
+        CREATETIME, IMEI)
+      values
+      (#{item.entid,jdbcType=CHAR}, #{item.orgid,jdbcType=CHAR}, #{item.billno,jdbcType=CHAR}, 
+        #{item.carid,jdbcType=CHAR}, #{item.carno,jdbcType=VARCHAR}, #{item.rfbillno,jdbcType=CHAR}, 
+        #{item.rfbillcode,jdbcType=VARCHAR}, #{item.rebillno,jdbcType=CHAR}, #{item.rebillcode,jdbcType=VARCHAR}, 
+        #{item.direction,jdbcType=VARCHAR}, #{item.speed,jdbcType=DECIMAL}, #{item.lon,jdbcType=VARCHAR}, 
+        #{item.lat,jdbcType=VARCHAR}, #{item.province,jdbcType=VARCHAR}, #{item.city,jdbcType=VARCHAR}, 
+        #{item.county,jdbcType=VARCHAR}, #{item.address,jdbcType=VARCHAR}, #{item.oil,jdbcType=VARCHAR}, 
+        #{item.odometer,jdbcType=VARCHAR}, #{item.remark,jdbcType=VARCHAR}, #{item.createtime,jdbcType=CHAR}, 
+        #{item.imei,jdbcType=VARCHAR})
+    </foreach>
+    select 1 from dual
+  </insert>
+
+  <select id="selectByRfbillcode" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List"/> from TMS_TRAFFICLONLAT
+    where RFBILLCODE = #{rfbillcode,jdbcType=VARCHAR}
+    order by CREATETIME asc
+  </select>
+</mapper>

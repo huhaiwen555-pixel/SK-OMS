@@ -48,7 +48,8 @@ public class AsyncFactory
                 online.setLoginName(session.getLoginName());
                 online.setStartTimestamp(session.getStartTimestamp());
                 online.setLastAccessTime(session.getLastAccessTime());
-                online.setExpireTime(session.getTimeout());
+                // 将超时时间从毫秒转换为分钟存储到数据库
+                online.setExpireTime(session.getTimeout() / (60 * 1000));
                 online.setIpaddr(session.getHost());
                 online.setLoginLocation(AddressUtils.getRealAddressByIP(session.getHost()));
                 online.setBrowser(session.getBrowser());

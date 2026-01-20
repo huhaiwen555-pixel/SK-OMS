@@ -11,10 +11,25 @@
 
     <artifactId>skoms-business</artifactId>
 
+    <description>
+        OMS业务模块
+    </description>
+
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.ruoyi</groupId>
+            <artifactId>ruoyi-common</artifactId>
+            <version>4.8.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.skoms</groupId>
+            <artifactId>skoms-common</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>

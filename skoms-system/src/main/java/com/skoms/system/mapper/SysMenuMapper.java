@@ -123,9 +123,7 @@ public interface SysMenuMapper
 
     /**
      * 保存菜单排序
-     * 
-     * @param menuIds 菜单ID
-     * @param orderNums 排序ID
+     *
      */
     public void updateMenuSort(SysMenu menu);
 
